@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-gold: #FFB114;
+  --color-lions-blue: #00338D;
+  --color-lions-gold: #FFB114;
+  --color-dark-bg: #051125;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, .serif {
+    @apply font-serif;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+}
+
+.glass-dark {
+  @apply bg-black/20 backdrop-blur-2xl border border-white/5;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #FFB114 0%, #F1D592 50%, #FFB114 100%);
+}
+
+.gold-text-glow {
+  text-shadow: 0 0 30px rgba(255, 177, 20, 0.5);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mesh-gradient-1 {
+  background: radial-gradient(circle at top left, rgba(0, 51, 141, 0.2), transparent 50%);
+}
+
+.mesh-gradient-2 {
+  background: radial-gradient(circle at bottom right, rgba(255, 177, 20, 0.1), transparent 50%);
+}

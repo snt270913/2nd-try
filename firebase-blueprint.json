@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Club Member",
+      "description": "Details of a Lions Club member",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "role"]
+    },
+    "Event": {
+      "title": "Club Event",
+      "description": "Information about past or upcoming events",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "isUpcoming": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Image",
+      "description": "An image for the club gallery",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imageUrl"]
+    },
+    "Project": {
+      "title": "Club Project",
+      "description": "Major service projects of the club",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "impact": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description"]
+    },
+    "Announcement": {
+      "title": "Club Announcement",
+      "description": "Broadcasting news to all members",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content"]
+    },
+    "Officer": {
+      "title": "Club Officer",
+      "description": "Leadership positions within the club",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "year": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role"]
+    },
+    "Stats": {
+      "title": "Club Statistics",
+      "description": "Global performance metrics of the club",
+      "type": "object",
+      "properties": {
+        "peopleServed": { "type": "string" },
+        "volunteers": { "type": "string" },
+        "volunteerHours": { "type": "string" },
+        "fundsDonated": { "type": "string" },
+        "donations": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": {
+      "schema": "Member",
+      "description": "Directory of club members"
+    },
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "List of club events"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Major service projects"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Club announcements"
+    },
+    "/officers/{officerId}": {
+      "schema": "Officer",
+      "description": "Club governance and leadership"
+    },
+    "/gallery/{itemId}": {
+      "schema": "GalleryItem",
+      "description": "Photo gallery items"
+    },
+    "/settings/stats": {
+      "schema": "Stats",
+      "description": "Global statistics for the home page"
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string" }
+        }
+      },
+      "description": "List of user IDs with admin privileges"
+    }
+  }
+}
